@@ -1,0 +1,117 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index 09d8cc5..7282d5b 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -48,7 +48,7 @@ android {
+             arg("room.schemaLocation", "$projectDir/schemas".toString())
+         }
+ 
+-        applicationId "io.github.forkmaintainers"
++        applicationId "org.vbrowser"
+         minSdk config.minSdkVersion
+         targetSdk config.targetSdkVersion
+         versionCode 1
+@@ -163,15 +163,15 @@ android {
+             isDefault true
+             shrinkResources false
+             minifyEnabled false
+-            applicationIdSuffix ".iceraven.debug"
++            applicationIdSuffix ".vbrowser.debug"
+             pseudoLocalesEnabled true
+             // Need to replicate default debug config features
+             signingConfig signingConfigs.debug
+             debuggable true
+-            def deepLinkSchemeValue = "iceraven-debug"
++            def deepLinkSchemeValue = "vbrowser-debug"
+             buildConfigField "String", "DEEP_LINK_SCHEME", "\"$deepLinkSchemeValue\""
+             manifestPlaceholders.putAll([
+-                    "sharedUserId": "io.github.forkmaintainers.iceraven.sharedID",
++                    "sharedUserId": "org.vbrowser.vbrowser.sharedID",
+                     "deepLinkScheme": deepLinkSchemeValue,
+             ])
+             // Use custom default allowed addon list
+@@ -182,11 +182,11 @@ android {
+         }
+         forkRelease releaseTemplate >> {
+             buildConfigField "boolean", "USE_RELEASE_VERSIONING", "true"
+-            applicationIdSuffix ".iceraven"
+-            def deepLinkSchemeValue = "iceraven"
++            applicationIdSuffix ".vbrowser"
++            def deepLinkSchemeValue = "vbrowser"
+             buildConfigField "String", "DEEP_LINK_SCHEME", "\"$deepLinkSchemeValue\""
+             manifestPlaceholders.putAll([
+-                    "sharedUserId": "io.github.forkmaintainers.iceraven.sharedID",
++                    "sharedUserId": "org.vbrowser.vbrowser.sharedID",
+                     "deepLinkScheme": deepLinkSchemeValue,
+             ])
+             // Use custom default allowed addon list
+diff --git a/app/src/forkDebug/res/xml/shortcuts.xml b/app/src/forkDebug/res/xml/shortcuts.xml
+index 2f04aca..df029c9 100644
+--- a/app/src/forkDebug/res/xml/shortcuts.xml
++++ b/app/src/forkDebug/res/xml/shortcuts.xml
+@@ -12,7 +12,7 @@
+         android:shortcutLongLabel="@string/home_screen_shortcut_open_new_tab_2">
+         <intent
+             android:action="org.mozilla.fenix.OPEN_TAB"
+-            android:targetPackage="io.github.forkmaintainers.iceraven.debug"
++            android:targetPackage="org.vbrowser.vbrowser.debug"
+             android:targetClass="org.mozilla.fenix.IntentReceiverActivity" />
+     </shortcut>
+     <shortcut
+@@ -23,7 +23,7 @@
+         android:shortcutLongLabel="@string/home_screen_shortcut_open_new_private_tab_2">
+         <intent
+             android:action="org.mozilla.fenix.OPEN_PRIVATE_TAB"
+-            android:targetPackage="io.github.forkmaintainers.iceraven.debug"
++            android:targetPackage="org.vbrowser.vbrowser.debug"
+             android:targetClass="org.mozilla.fenix.IntentReceiverActivity" />
+     </shortcut>
+ </shortcuts>
+diff --git a/app/src/forkRelease/res/values/static_strings.xml b/app/src/forkRelease/res/values/static_strings.xml
+index 0587640..8f0eaad 100644
+--- a/app/src/forkRelease/res/values/static_strings.xml
++++ b/app/src/forkRelease/res/values/static_strings.xml
+@@ -4,5 +4,5 @@
+    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+ <resources>
+     <!-- Name of the application -->
+-    <string name="app_name" translatable="false">Iceraven</string>
++    <string name="app_name" translatable="false">Vbrowser</string>
+ </resources>
+diff --git a/app/src/forkRelease/res/xml/shortcuts.xml b/app/src/forkRelease/res/xml/shortcuts.xml
+index 5f1a6c6..161c1c1 100644
+--- a/app/src/forkRelease/res/xml/shortcuts.xml
++++ b/app/src/forkRelease/res/xml/shortcuts.xml
+@@ -11,7 +11,7 @@
+         android:shortcutLongLabel="@string/home_screen_shortcut_open_new_tab_2">
+         <intent
+             android:action="org.mozilla.fenix.OPEN_TAB"
+-            android:targetPackage="io.github.forkmaintainers.iceraven"
++            android:targetPackage="org.vbrowser.vbrowser"
+             android:targetClass="org.mozilla.fenix.IntentReceiverActivity" />
+     </shortcut>
+     <shortcut
+@@ -22,7 +22,7 @@
+         android:shortcutLongLabel="@string/home_screen_shortcut_open_new_private_tab_2">
+         <intent
+             android:action="org.mozilla.fenix.OPEN_PRIVATE_TAB"
+-            android:targetPackage="io.github.forkmaintainers.iceraven"
++            android:targetPackage="org.vbrowser.vbrowser"
+             android:targetClass="org.mozilla.fenix.IntentReceiverActivity" />
+     </shortcut>
+ </shortcuts>
+diff --git a/app/src/main/res/values/static_strings.xml b/app/src/main/res/values/static_strings.xml
+index ed14eb9..d8eb908 100644
+--- a/app/src/main/res/values/static_strings.xml
++++ b/app/src/main/res/values/static_strings.xml
+@@ -4,8 +4,8 @@
+    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+ <resources xmlns:tools="http://schemas.android.com/tools">
+     <!-- Name of the application -->
+-    <string name="app_name" translatable="false">Iceraven Fenix</string>
+-    <string name="firefox" translatable="false">Iceraven</string>
++    <string name="app_name" translatable="false">Vbrowser</string>
++    <string name="firefox" translatable="false">Vbrowser</string>
+ 
+     <!-- Preference for developers -->
+     <string name="preference_leakcanary" translatable="false">LeakCanary</string>
