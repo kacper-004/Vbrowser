@@ -1,0 +1,139 @@
+name: Build Vbrowser (APK)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+      - '**.md'
+
+concurrency:
+  group: vbrowser-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Pobierz repo Vbrowser (patche, branding, workflow)
+        uses: actions/checkout@v4
+
+      - name: Pobierz bazę Iceraven (Firefox 162 + android-components)
+        uses: actions/checkout@v4
+        with:
+          repository: fork-maintainers/iceraven-browser
+          ref: c20488375035d06c5ffe27804ec9c6f4ddf48750
+          path: browser
+          submodules: 'true'
+
+      - name: Zainstaluj JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Zainstaluj Android SDK
+        working-directory: browser
+        run: ./automation/iceraven/install-sdk.sh
+
+      - name: Patche bazowe Iceraven (A-C, wyszukiwarki, eTLD)
+        working-directory: browser
+        run: |
+          ./automation/iceraven/patch_android_components.sh
+          ./automation/iceraven/setup_venv.sh
+
+      - name: Patche Vbrowser (branding, prywatność, Material 3)
+        working-directory: browser
+        run: git apply --verbose ../patches/*.patch
+
+      - name: Zamień nazwy w tłumaczeniach (Firefox/Iceraven -> Vbrowser)
+        working-directory: browser
+        run: sed -i 's/Firefox/Vbrowser/g; s/Iceraven/Vbrowser/g' app/src/*/res/values*/*strings.xml
+
+      - name: Ikony i logo Vbrowser
+        working-directory: browser
+        run: |
+          set -e
+          RES=app/src/forkRelease/res
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            cp -f ../branding/ic_launcher_${d}.png "$RES/mipmap-${d}/ic_launcher.png"
+            cp -f ../branding/ic_launcher_${d}.png "$RES/mipmap-${d}/ic_launcher_round.png"
+            cp -f ../branding/ic_launcher_${d}.png "$RES/mipmap-${d}/ic_launcher_private.png"
+            cp -f ../branding/ic_launcher_${d}.png "$RES/mipmap-${d}/ic_launcher_private_round.png"
+            cp -f ../branding/ic_launcher_foreground_${d}.png "$RES/drawable-${d}/ic_launcher_foreground.png"
+            cp -f ../branding/ic_launcher_foreground_${d}.png "$RES/drawable-${d}/ic_launcher_monochrome.png"
+            cp -f ../branding/ic_launcher_foreground_${d}.png "$RES/drawable-${d}/ic_launcher_private_foreground.png"
+          done
+          for s in 108 162 216 324 432; do
+            case $s in
+              108) d=mdpi ;;
+              162) d=hdpi ;;
+              216) d=xhdpi ;;
+              324) d=xxhdpi ;;
+              432) d=xxxhdpi ;;
+            esac
+            cp -f ../branding/ic_launcher_private_background_${s}.png "$RES/drawable-${d}/ic_launcher_private_background.png"
+          done
+          cp -f ../branding/ic_logo_wordmark_normal.png "$RES/drawable-nodpi/ic_logo_wordmark_normal.png"
+          cp -f ../branding/ic_logo_wordmark_private.png "$RES/drawable-nodpi/ic_logo_wordmark_private.png"
+          cp -f ../branding/ic_logo_wordmark_normal.png "$RES/drawable-xxxhdpi/ic_logo_wordmark_normal.png"
+          cp -f ../branding/ic_logo_wordmark_private.png "$RES/drawable-xxxhdpi/ic_logo_wordmark_private.png"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Zbuduj APK
+        working-directory: browser
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs="-XX:MaxMetaspaceSize=4g -Xms1g -Xmx7g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/dev/stderr"
+        run: |
+          ./gradlew app:assembleForkRelease -PversionName=1.0 --stacktrace --no-daemon
+
+      - name: Podpisz APK
+        run: |
+          set -e
+          SDK="$HOME/android-sdk/android-sdk-linux"
+          BT=$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1)
+          if [ -z "$BT" ]; then
+            echo "::error::Nie znaleziono build-tools w $SDK/build-tools"
+            exit 1
+          fi
+          keytool -genkeypair -v -keystore vbrowser.keystore -alias vbrowser \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass vbrowser -keypass vbrowser \
+            -dname "CN=Vbrowser, OU=Vbrowser, O=Vbrowser, C=PL" -noprompt
+          mkdir -p dist
+          for apk in $(find browser -path "*apk/forkRelease*" -name "app-*-forkRelease*.apk"); do
+            abi=$(basename "$apk" | sed 's/^app-\(.*\)-forkRelease.*\.apk$/\1/')
+            echo "Podpisywanie: $abi"
+            "$BT/zipalign" -f 4 "$apk" "dist/aligned-$abi.apk"
+            "$BT/apksigner" sign \
+              --ks vbrowser.keystore --ks-pass pass:vbrowser --key-pass pass:vbrowser \
+              --out "dist/Vbrowser-1.0-$abi.apk" "dist/aligned-$abi.apk"
+            rm -f "dist/aligned-$abi.apk"
+          done
+          ls -la dist/
+
+      - name: Upload APK (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vbrowser-1.0-apk
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Utwórz Release (tylko tag v*)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          generate_release_notes: true
