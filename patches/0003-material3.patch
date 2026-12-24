@@ -10,21 +10,105 @@ index 27cf937..89064d0 100644
 +    <color name="ic_launcher_background">#7C4DFF</color>
  </resources>
 diff --git a/app/src/main/res/values-night/colors.xml b/app/src/main/res/values-night/colors.xml
-index 119294d..3d6212c 100644
+index 119294d..54ee792 100644
 --- a/app/src/main/res/values-night/colors.xml
 +++ b/app/src/main/res/values-night/colors.xml
-@@ -4,9 +4,9 @@
+@@ -4,27 +4,27 @@
     - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
  <resources xmlns:tools="http://schemas.android.com/tools">
      <!-- Material3 color variables -->
 -    <color name="fx_mobile_primary">@color/novaViolet20</color>
-+    <color name="fx_mobile_primary">#B388FF</color>
-     <color name="fx_mobile_on_primary">@color/novaGray80</color>
+-    <color name="fx_mobile_on_primary">@color/novaGray80</color>
 -    <color name="fx_mobile_primary_container">@color/novaViolet60</color>
+-    <color name="fx_mobile_on_primary_container">@color/novaVioletDesaturated0</color>
+-    <color name="fx_mobile_primary_inverse">@color/novaViolet70</color>
+-    <color name="fx_mobile_secondary">@color/novaGray20</color>
+-    <color name="fx_mobile_on_secondary">@color/novaGray80</color>
+-    <color name="fx_mobile_secondary_container">@color/novaVioletDesaturated70</color>
+-    <color name="fx_mobile_on_secondary_container">@color/novaVioletDesaturated0</color>
+-    <color name="fx_mobile_tertiary">@color/novaViolet30</color>
+-    <color name="fx_mobile_on_tertiary">@color/novaGray80</color>
+-    <color name="fx_mobile_tertiary_container">@color/novaVioletDesaturated90</color>
+-    <color name="fx_mobile_on_tertiary_container">@color/novaVioletDesaturated0</color>
+-    <color name="fx_mobile_background">@color/novaGray75</color>
+-    <color name="fx_mobile_on_background">@color/novaVioletDesaturated0</color>
+-    <color name="fx_mobile_surface">@color/novaGray75</color>
+-    <color name="fx_mobile_on_surface">@color/novaVioletDesaturated0</color>
+-    <color name="fx_mobile_surface_variant">@color/novaGray65</color>
+-    <color name="fx_mobile_on_surface_variant">@color/novaVioletDesaturated0A70</color>
+-    <color name="fx_mobile_surface_inverse">@color/novaGray30</color>
+-    <color name="fx_mobile_on_surface_inverse">@color/novaGray80</color>
++    <color name="fx_mobile_primary">#B388FF</color>
++    <color name="fx_mobile_on_primary">#21005D</color>
 +    <color name="fx_mobile_primary_container">#4F378B</color>
-     <color name="fx_mobile_on_primary_container">@color/novaVioletDesaturated0</color>
-     <color name="fx_mobile_primary_inverse">@color/novaViolet70</color>
-     <color name="fx_mobile_secondary">@color/novaGray20</color>
++    <color name="fx_mobile_on_primary_container">#EADDFF</color>
++    <color name="fx_mobile_primary_inverse">#7C4DFF</color>
++    <color name="fx_mobile_secondary">#CCC2DC</color>
++    <color name="fx_mobile_on_secondary">#332D41</color>
++    <color name="fx_mobile_secondary_container">#4A4458</color>
++    <color name="fx_mobile_on_secondary_container">#E8DEF8</color>
++    <color name="fx_mobile_tertiary">#EFB8C8</color>
++    <color name="fx_mobile_on_tertiary">#492532</color>
++    <color name="fx_mobile_tertiary_container">#633B48</color>
++    <color name="fx_mobile_on_tertiary_container">#FFD8E4</color>
++    <color name="fx_mobile_background">#1C1B1F</color>
++    <color name="fx_mobile_on_background">#E6E1E5</color>
++    <color name="fx_mobile_surface">#1C1B1F</color>
++    <color name="fx_mobile_on_surface">#E6E1E5</color>
++    <color name="fx_mobile_surface_variant">#49454F</color>
++    <color name="fx_mobile_on_surface_variant">#CAC4D0</color>
++    <color name="fx_mobile_surface_inverse">#E6E1E5</color>
++    <color name="fx_mobile_on_surface_inverse">#313033</color>
+     <color name="fx_mobile_error">@color/novaRed30</color>
+     <color name="fx_mobile_on_error">@color/novaGray80</color>
+     <color name="fx_mobile_error_container">@color/novaRed70</color>
+@@ -41,17 +41,17 @@
+     <color name="fx_mobile_on_warning">@color/novaGray80</color>
+     <color name="fx_mobile_warning_container">@color/novaYellow70</color>
+     <color name="fx_mobile_on_warning_container">@color/novaVioletDesaturated0</color>
+-    <color name="fx_mobile_outline">@color/novaGray45</color>
+-    <color name="fx_mobile_outline_variant">@color/novaGray60</color>
+-    <color name="fx_mobile_sheet_outline">@color/novaGray75</color>
+-    <color name="fx_mobile_surface_bright">@color/novaGray65</color>
+-    <color name="fx_mobile_surface_dim">@color/novaGray85</color>
+-    <color name="fx_mobile_surface_container">@color/novaGray75</color>
+-    <color name="fx_mobile_surface_container_high">@color/novaGray70</color>
+-    <color name="fx_mobile_surface_container_highest">@color/novaGray65</color>
+-    <color name="fx_mobile_surface_container_low">@color/novaGray80</color>
+-    <color name="fx_mobile_surface_container_lowest">@color/novaGray85</color>
+-    <color name="fx_mobile_surface_container_selected">@color/novaGray55</color>
++    <color name="fx_mobile_outline">#938F99</color>
++    <color name="fx_mobile_outline_variant">#49454F</color>
++    <color name="fx_mobile_sheet_outline">#1C1B1F</color>
++    <color name="fx_mobile_surface_bright">#3B383E</color>
++    <color name="fx_mobile_surface_dim">#1C1B1F</color>
++    <color name="fx_mobile_surface_container">#211F26</color>
++    <color name="fx_mobile_surface_container_high">#2B2930</color>
++    <color name="fx_mobile_surface_container_highest">#36343B</color>
++    <color name="fx_mobile_surface_container_low">#1C1B1F</color>
++    <color name="fx_mobile_surface_container_lowest">#141218</color>
++    <color name="fx_mobile_surface_container_selected">#4A4458</color>
+     <color name="fx_mobile_autofill_text">@color/novaVioletDesaturated30A55</color>
+     <color name="fx_mobile_selected_text">@color/novaGray45A80</color>
+     <color name="fx_mobile_icon_private">@color/novaViolet50</color>
+@@ -63,7 +63,7 @@
+ 
+     <!-- Layers -->
+     <!-- Card background, Menu background, Dialog, Banner -->
+-    <color name="fx_mobile_layer_color_2">@color/photonDarkGrey30</color>
++    <color name="fx_mobile_layer_color_2">#211F26</color>
+     <!-- Warning background -->
+     <color name="fx_mobile_layer_color_warning">@color/photonYellow70A77</color>
+     <!-- Error background -->
+@@ -71,7 +71,7 @@
+ 
+     <!-- Action -->
+     <!-- Primary button in a disabled state -->
+-    <color name="fx_mobile_action_color_primary_disabled">@color/photonViolet60A50</color>
++    <color name="fx_mobile_action_color_primary_disabled">#B388FF80</color>
+ 
+     <!-- Text -->
+     <!-- Text Inverted/On Color -->
 @@ -84,14 +84,14 @@
      <!-- Icon -->
      <!-- Icon inverted (on color) -->
@@ -42,24 +126,148 @@ index 119294d..3d6212c 100644
      <color name="toggle_off_knob_normal_theme">@color/toggle_off_knob_dark_theme</color>
      <color name="toggle_off_track_normal_theme">@color/toggle_off_track_dark_theme</color>
      <color name="prompt_login_edit_text_cursor_color_normal_theme">@color/photonViolet50</color>
+@@ -99,15 +99,15 @@
+     <color name="search_suggestion_indicator_icon_bookmark_color_normal_theme">@color/photonBlue40</color>
+ 
+     <!-- Protections Dashboard colors -->
+-    <color name="protections_dashboard_chip_background">#FF3D3264</color>
+-    <color name="protections_dashboard_chip_text">#FFD9D0F5</color>
+-    <color name="protections_dashboard_progress_bar">@color/novaViolet50</color>
+-    <color name="protections_dashboard_gradient_start">@color/novaVioletDesaturated90</color>
+-    <color name="protections_dashboard_gradient_end">@color/novaOrange70</color>
++    <color name="protections_dashboard_chip_background">#4F378B</color>
++    <color name="protections_dashboard_chip_text">#EADDFF</color>
++    <color name="protections_dashboard_progress_bar">#B388FF</color>
++    <color name="protections_dashboard_gradient_start">#4F378B</color>
++    <color name="protections_dashboard_gradient_end">#633B48</color>
+ 
+     <!-- Colors for Edge to Edge background  -->
+-    <color name="homepage_edge_to_edge_gradient_start">#FF0A1A3B</color>
+-    <color name="homepage_edge_to_edge_gradient_end">#FF293564</color>
++    <color name="homepage_edge_to_edge_gradient_start">#FF1A0B33</color>
++    <color name="homepage_edge_to_edge_gradient_end">#FF33214F</color>
+     <color name="homepage_tab_edge_to_edge_toolbar_background">#00000000</color>
+     <color name="homepage_tab_edge_to_edge_toolbar_outline">#00000000</color>
+ 
+@@ -124,7 +124,7 @@
+     <color name="preference_scroll_highlight">@color/fx_mobile_surface_container_highest</color>
+ 
+     <!-- Glance search bar widgets -->
+-    <color name="search_bar_widget_background">@color/novaGray65</color>
+-    <color name="search_bar_widget_button_background">@color/novaGray75</color>
+-    <color name="search_bar_widget_divider">@color/novaGray55</color>
++    <color name="search_bar_widget_background">#211F26</color>
++    <color name="search_bar_widget_button_background">#2B2930</color>
++    <color name="search_bar_widget_divider">#4A4458</color>
+ </resources>
 diff --git a/app/src/main/res/values/colors.xml b/app/src/main/res/values/colors.xml
-index 874b8ea..557ebfb 100644
+index 874b8ea..def5cdb 100644
 --- a/app/src/main/res/values/colors.xml
 +++ b/app/src/main/res/values/colors.xml
-@@ -4,10 +4,10 @@
+@@ -4,27 +4,27 @@
     - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
  <resources xmlns:tools="http://schemas.android.com/tools">
      <!-- Material3 color variables -->
 -    <color name="fx_mobile_primary">@color/novaViolet70</color>
-+    <color name="fx_mobile_primary">#7C4DFF</color>
-     <color name="fx_mobile_on_primary">@color/novaWhite</color>
+-    <color name="fx_mobile_on_primary">@color/novaWhite</color>
 -    <color name="fx_mobile_primary_container">@color/novaViolet20</color>
 -    <color name="fx_mobile_on_primary_container">@color/novaVioletDesaturated90</color>
+-    <color name="fx_mobile_primary_inverse">@color/novaViolet20</color>
+-    <color name="fx_mobile_secondary">@color/novaGray50</color>
+-    <color name="fx_mobile_on_secondary">@color/novaWhite</color>
+-    <color name="fx_mobile_secondary_container">@color/novaVioletDesaturated10</color>
+-    <color name="fx_mobile_on_secondary_container">@color/novaVioletDesaturated90</color>
+-    <color name="fx_mobile_tertiary">@color/novaViolet50</color>
+-    <color name="fx_mobile_on_tertiary">@color/novaWhite</color>
+-    <color name="fx_mobile_tertiary_container">@color/novaViolet0</color>
+-    <color name="fx_mobile_on_tertiary_container">@color/novaVioletDesaturated90</color>
+-    <color name="fx_mobile_background">@color/novaGray5</color>
+-    <color name="fx_mobile_on_background">@color/novaVioletDesaturated90</color>
+-    <color name="fx_mobile_surface">@color/novaGray5</color>
+-    <color name="fx_mobile_on_surface">@color/novaVioletDesaturated90</color>
+-    <color name="fx_mobile_surface_variant">@color/novaGray15</color>
+-    <color name="fx_mobile_on_surface_variant">@color/novaVioletDesaturated90A70</color>
+-    <color name="fx_mobile_surface_inverse">@color/novaGray70</color>
+-    <color name="fx_mobile_on_surface_inverse">@color/novaWhite</color>
++    <color name="fx_mobile_primary">#7C4DFF</color>
++    <color name="fx_mobile_on_primary">#FFFFFF</color>
 +    <color name="fx_mobile_primary_container">#EADDFF</color>
 +    <color name="fx_mobile_on_primary_container">#21005D</color>
-     <color name="fx_mobile_primary_inverse">@color/novaViolet20</color>
-     <color name="fx_mobile_secondary">@color/novaGray50</color>
-     <color name="fx_mobile_on_secondary">@color/novaWhite</color>
++    <color name="fx_mobile_primary_inverse">#B388FF</color>
++    <color name="fx_mobile_secondary">#625B71</color>
++    <color name="fx_mobile_on_secondary">#FFFFFF</color>
++    <color name="fx_mobile_secondary_container">#E8DEF8</color>
++    <color name="fx_mobile_on_secondary_container">#1D192B</color>
++    <color name="fx_mobile_tertiary">#7D5260</color>
++    <color name="fx_mobile_on_tertiary">#FFFFFF</color>
++    <color name="fx_mobile_tertiary_container">#FFD8E4</color>
++    <color name="fx_mobile_on_tertiary_container">#31111D</color>
++    <color name="fx_mobile_background">#FCF8FF</color>
++    <color name="fx_mobile_on_background">#1C1B1F</color>
++    <color name="fx_mobile_surface">#FCF8FF</color>
++    <color name="fx_mobile_on_surface">#1C1B1F</color>
++    <color name="fx_mobile_surface_variant">#E7E0EC</color>
++    <color name="fx_mobile_on_surface_variant">#49454F</color>
++    <color name="fx_mobile_surface_inverse">#313033</color>
++    <color name="fx_mobile_on_surface_inverse">#F4EFF4</color>
+     <color name="fx_mobile_error">@color/novaRed50</color>
+     <color name="fx_mobile_on_error">@color/novaWhite</color>
+     <color name="fx_mobile_error_container">@color/novaRed10</color>
+@@ -41,29 +41,29 @@
+     <color name="fx_mobile_on_warning">@color/novaWhite</color>
+     <color name="fx_mobile_warning_container">@color/novaYellow10</color>
+     <color name="fx_mobile_on_warning_container">@color/novaVioletDesaturated90</color>
+-    <color name="fx_mobile_outline">@color/novaGray45</color>
+-    <color name="fx_mobile_outline_variant">@color/novaGray15</color>
+-    <color name="fx_mobile_sheet_outline">@color/novaGray5</color>
+-    <color name="fx_mobile_surface_bright">@color/novaWhite</color>
+-    <color name="fx_mobile_surface_dim">@color/novaGray15</color>
+-    <color name="fx_mobile_surface_container">@color/novaGray5</color>
+-    <color name="fx_mobile_surface_container_high">@color/novaGray10</color>
+-    <color name="fx_mobile_surface_container_highest">@color/novaGray15</color>
+-    <color name="fx_mobile_surface_container_low">@color/novaGray0</color>
+-    <color name="fx_mobile_surface_container_lowest">@color/novaWhite</color>
+-    <color name="fx_mobile_surface_container_selected">@color/novaGray25</color>
+-    <color name="fx_mobile_autofill_text">@color/novaVioletDesaturated30</color>
+-    <color name="fx_mobile_selected_text">@color/novaGray35</color>
+-    <color name="fx_mobile_icon_private">@color/novaViolet50</color>
++    <color name="fx_mobile_outline">#79747E</color>
++    <color name="fx_mobile_outline_variant">#CAC4D0</color>
++    <color name="fx_mobile_sheet_outline">#FCF8FF</color>
++    <color name="fx_mobile_surface_bright">#FFFFFF</color>
++    <color name="fx_mobile_surface_dim">#DED8E1</color>
++    <color name="fx_mobile_surface_container">#F3EDF7</color>
++    <color name="fx_mobile_surface_container_high">#ECE6F0</color>
++    <color name="fx_mobile_surface_container_highest">#E6E0E9</color>
++    <color name="fx_mobile_surface_container_low">#F7F2FA</color>
++    <color name="fx_mobile_surface_container_lowest">#FFFFFF</color>
++    <color name="fx_mobile_surface_container_selected">#E8DEF8</color>
++    <color name="fx_mobile_autofill_text">#4F378B</color>
++    <color name="fx_mobile_selected_text">#49454F</color>
++    <color name="fx_mobile_icon_private">#7C4DFF</color>
+     <color name="fx_mobile_scrim">@color/novaBlackA50</color>
+ 
+-    <color name="fx_mobile_splashscreen_background">#FCF3EE</color>
++    <color name="fx_mobile_splashscreen_background">#F3EDF7</color>
+ 
+     <!-- Design system color variables -->
+ 
+     <!-- Layers -->
+     <!-- Card background, Menu background, Dialog, Banner -->
+-    <color name="fx_mobile_layer_color_2">@color/novaWhite</color>
++    <color name="fx_mobile_layer_color_2">#F3EDF7</color>
+     <!-- Warning background -->
+     <color name="fx_mobile_layer_color_warning">@color/photonYellow20</color>
+     <!-- Error background -->
+@@ -71,7 +71,7 @@
+ 
+     <!-- Action -->
+     <!-- Primary button in a disabled state-->
+-    <color name="fx_mobile_action_color_primary_disabled">@color/photonInk20A20</color>
++    <color name="fx_mobile_action_color_primary_disabled">#7C4DFF80</color>
+ 
+     <!-- Text -->
+     <!-- Text Inverted/On Color -->
 @@ -84,7 +84,7 @@
      <!-- Icon -->
      <!-- Icon inverted (on color) -->
@@ -69,12 +277,74 @@ index 874b8ea..557ebfb 100644
      <color name="fx_mobile_icon_color_accent_blue">@color/photonBlue60</color>
      <color name="fx_mobile_icon_color_accent_pink">@color/photonPink60</color>
      <color name="fx_mobile_icon_color_accent_green">@color/photonGreen60</color>
-@@ -207,7 +207,7 @@
+@@ -207,17 +207,17 @@
      <color name="prompt_login_edit_text_cursor_color_private_theme">@color/photonViolet50</color>
  
      <!-- Normal theme colors for light mode -->
 -    <color name="accent_normal_theme">@color/photonInk20</color>
+-    <color name="prompt_login_edit_text_cursor_color_normal_theme">@color/photonInk20</color>
 +    <color name="accent_normal_theme">#7C4DFF</color>
-     <color name="prompt_login_edit_text_cursor_color_normal_theme">@color/photonInk20</color>
++    <color name="prompt_login_edit_text_cursor_color_normal_theme">#7C4DFF</color>
      <color name="search_suggestion_indicator_icon_color_normal_theme">@color/photonGreen70</color>
      <color name="search_suggestion_indicator_icon_bookmark_color_normal_theme">@color/photonBlue50</color>
+ 
+     <!-- Tracking protection dashboard colors used in normal browsing mode -->
+-    <color name="protections_dashboard_chip_background">#66FFFFFF</color>
+-    <color name="protections_dashboard_chip_text">#FF312A64</color>
+-    <color name="protections_dashboard_progress_bar">@color/novaViolet50</color>
+-    <color name="protections_dashboard_gradient_start">@color/novaViolet10</color>
+-    <color name="protections_dashboard_gradient_end">@color/novaOrange10</color>
++    <color name="protections_dashboard_chip_background">#EADDFF</color>
++    <color name="protections_dashboard_chip_text">#21005D</color>
++    <color name="protections_dashboard_progress_bar">#7C4DFF</color>
++    <color name="protections_dashboard_gradient_start">#EADDFF</color>
++    <color name="protections_dashboard_gradient_end">#FFD8E4</color>
+ 
+     <!-- Tracking protection dashboard colors used in private browsing mode -->
+     <color name="protections_dashboard_chip_background_private">#FF3D3264</color>
+@@ -227,8 +227,8 @@
+     <color name="protections_dashboard_gradient_end_private">@color/novaOrange70</color>
+ 
+     <!-- Colors for Edge to Edge background  -->
+-    <color name="homepage_edge_to_edge_gradient_start">#FFF7EAE8</color>
+-    <color name="homepage_edge_to_edge_gradient_end">#FFF8F3F4</color>
++    <color name="homepage_edge_to_edge_gradient_start">#F7F2FA</color>
++    <color name="homepage_edge_to_edge_gradient_end">#EFE7F7</color>
+     <color name="homepage_tab_edge_to_edge_toolbar_background">#00000000</color>
+     <color name="homepage_tab_edge_to_edge_toolbar_outline">#00000000</color>
+     <color name="homepage_tab_edge_to_edge_private_toolbar_outline">#564A75</color>
+@@ -293,7 +293,7 @@
+     <color name="mozac_ic_private_mode_circle_fill_72_icon_color" tools:ignore="UnusedResources">@color/private_mode_mask_gradient</color>
+ 
+     <!-- Glance search bar widgets -->
+-    <color name="search_bar_widget_background">@color/novaWhite</color>
+-    <color name="search_bar_widget_button_background">@color/novaGray10</color>
+-    <color name="search_bar_widget_divider">@color/novaGray15</color>
++    <color name="search_bar_widget_background">#FFFFFF</color>
++    <color name="search_bar_widget_button_background">#F3EDF7</color>
++    <color name="search_bar_widget_divider">#E7E0EC</color>
+ </resources>
+diff --git a/app/src/main/res/values/dimens.xml b/app/src/main/res/values/dimens.xml
+index 1da1d63..7fda78a 100644
+--- a/app/src/main/res/values/dimens.xml
++++ b/app/src/main/res/values/dimens.xml
+@@ -16,8 +16,8 @@
+     <dimen name="library_item_height">56dp</dimen>
+     <dimen name="library_item_icon_margin_horizontal">16dp</dimen>
+     <dimen name="history_favicon_width_height">48dp</dimen>
+-    <dimen name="tab_corner_radius">8dp</dimen>
+-    <dimen name="material_dialog_corner_radius">28dp</dimen>"
++    <dimen name="tab_corner_radius">12dp</dimen>
++    <dimen name="material_dialog_corner_radius">32dp</dimen>
+     <dimen name="preference_icon_drawable_size">24dp</dimen>
+     <dimen name="search_bar_search_engine_icon_padding">12dp</dimen>
+     <dimen name="search_engine_engine_icon_margin">12dp</dimen>
+@@ -56,7 +56,7 @@
+     <dimen name="tracking_protection_item_margin_bottom">18dp</dimen>
+ 
+     <!-- Bottom Sheet Fragment card -->
+-    <dimen name="bottom_sheet_corner_radius">8dp</dimen>
++    <dimen name="bottom_sheet_corner_radius">16dp</dimen>
+     <dimen name="bottom_sheet_corner_radius_28dp">28dp</dimen>
+     <dimen name="bottom_sheet_handle_height">4dp</dimen>
+     <dimen name="bottom_sheet_handle_top_margin">8dp</dimen>

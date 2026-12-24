@@ -1,0 +1,15 @@
+# Zapewnia poprawne końcówki linii (LF) dla patchy i workflow,
+# nawet gdy repo jest wypychane z Windowsa (git autocrlf).
+* text=auto
+
+*.patch text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.keystore binary
+*.xpi binary

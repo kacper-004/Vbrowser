@@ -58,12 +58,16 @@ jobs:
 
       - name: Zamień nazwy w tłumaczeniach (Firefox/Iceraven -> Vbrowser)
         working-directory: browser
-        run: sed -i 's/Firefox/Vbrowser/g; s/Iceraven/Vbrowser/g' app/src/*/res/values*/*strings.xml
+        run: |
+          set -e
+          sed -i 's/Firefox/Vbrowser/g; s/Iceraven/Vbrowser/g' app/src/*/res/values*/*strings.xml
+          find android-components -type f -path '*/res/values*' -name 'strings*.xml' -exec sed -i 's/Firefox/Vbrowser/g; s/Iceraven/Vbrowser/g' {} +
 
       - name: Ikony i logo Vbrowser
         working-directory: browser
         run: |
           set -e
+          find app/src -type f -name 'ic_logo_wordmark_*' -delete
           RES=app/src/forkRelease/res
           for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
             cp -f ../branding/ic_launcher_${d}.png "$RES/mipmap-${d}/ic_launcher.png"
