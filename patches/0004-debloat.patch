@@ -1,33 +1,19 @@
 diff --git a/app/src/main/java/org/mozilla/fenix/experiments/NimbusSetup.kt b/app/src/main/java/org/mozilla/fenix/experiments/NimbusSetup.kt
-index 88d5893..e4f4f26 100644
+index 88d5893..efb2b04 100644
 --- a/app/src/main/java/org/mozilla/fenix/experiments/NimbusSetup.kt
 +++ b/app/src/main/java/org/mozilla/fenix/experiments/NimbusSetup.kt
-@@ -7,6 +7,7 @@ package org.mozilla.fenix.experiments
- import android.content.Context
- import mozilla.appservices.remotesettings.RemoteSettingsService
- import mozilla.components.service.nimbus.NimbusApi
-+import mozilla.components.service.nimbus.NimbusDisabled
- import mozilla.components.service.nimbus.NimbusAppInfo
- import mozilla.components.service.nimbus.NimbusBuilder
- import mozilla.components.service.nimbus.messaging.FxNimbusMessaging
-@@ -41,66 +42,7 @@ fun createNimbus(
-     remoteSettingsService: RemoteSettingsService?,
-     geckoPrefHandler: GeckoPrefHandler,
- ): NimbusApi {
--    // These values can be used in the JEXL expressions when targeting experiments.
--    val customTargetingAttributes = CustomAttributeProvider.getCustomTargetingAttributes(context)
--
--    val isAppFirstRun = settings.isFirstNimbusRun
--    if (isAppFirstRun) {
--        settings.isFirstNimbusRun = false
--    }
--
--    val recordedNimbusContext =
--        RecordedNimbusContext.create(
--            context = context,
--            isFirstRun = isAppFirstRun,
--        )
--
+@@ -34,6 +34,7 @@ private const val TIME_OUT_LOADING_EXPERIMENT_FROM_DISK_MS = 200L
+ private val logger = Logger("service/Nimbus")
+ 
+ /** Create the Nimbus singleton object for the Fenix app. */
++@Suppress("UNUSED_PARAMETER")
+ fun createNimbus(
+     context: Context,
+     settings: Settings,
+@@ -55,17 +56,9 @@ fun createNimbus(
+             isFirstRun = isAppFirstRun,
+         )
+ 
 -    val serverSettings: NimbusServerSettings? = remoteSettingsService?.let { service ->
 -        NimbusServerSettings(
 -            rsService = service,
@@ -39,45 +25,12 @@ index 88d5893..e4f4f26 100644
 -                },
 -        )
 -    }
--
--    // The name "fenix" here corresponds to the app_name defined for the family of apps
--    // that encompasses all of the channels for the Fenix app.  This is defined upstream in
--    // the telemetry system. For more context on where the app_name come from see:
--    // https://probeinfo.telemetry.mozilla.org/v2/glean/app-listings
--    // and
--    // https://github.com/mozilla/probe-scraper/blob/master/repositories.yaml
--    val appInfo =
--        NimbusAppInfo(
--            appName = "fenix",
--            // Note: Using BuildConfig.BUILD_TYPE is important here so that it matches the value
--            // passed into Glean. `Config.channel.toString()` turned out to be non-deterministic
--            // and would mostly produce the value `Beta` and rarely would produce `beta`.
--            channel = BuildConfig.BUILD_TYPE.let { if (it == "debug") "developer" else it },
--            customTargetingAttributes = customTargetingAttributes,
--        )
--
--    return NimbusBuilder(context)
--        .apply {
--            url = urlString
--            errorReporter = context::reportError
--            initialExperiments = R.raw.initial_experiments
--            timeoutLoadingExperiment = TIME_OUT_LOADING_EXPERIMENT_FROM_DISK_MS
--            isFirstRun = isAppFirstRun
--            featureManifest = FxNimbus
--            onFetchCallback = {
--                settings.nimbusExperimentsFetched = true
--            }
--            recordedContext = recordedNimbusContext
--            this.geckoPrefHandler = geckoPrefHandler
--        }
--        .build(appInfo, serverSettings)
--        .also { nimbusApi ->
--            nimbusApi.recordIsReady(FxNimbus.features.nimbusIsReady.value().eventCount)
--        }
-+    return NimbusDisabled(context)
- }
++    // Vbrowser: Nimbus działa wyłącznie lokalnie — serwer Remote Settings odcięty,
++    // więc żadna konfiguracja eksperymentów nie jest pobierana z sieci.
++    val serverSettings: NimbusServerSettings? = null
  
- private fun Context.reportError(message: String, e: Throwable) {
+     // The name "fenix" here corresponds to the app_name defined for the family of apps
+     // that encompasses all of the channels for the Fenix app.  This is defined upstream in
 diff --git a/app/src/main/java/org/mozilla/fenix/utils/Settings.kt b/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
 index 78d9607..fea1f22 100644
 --- a/app/src/main/java/org/mozilla/fenix/utils/Settings.kt

@@ -60,14 +60,14 @@ jobs:
         working-directory: browser
         run: |
           set -e
-          sed -i 's/Firefox/Vbrowser/g; s/Iceraven/Vbrowser/g' app/src/*/res/values*/*strings.xml
-          find android-components -type f -path '*/res/values*' -name 'strings*.xml' -exec sed -i 's/Firefox/Vbrowser/g; s/Iceraven/Vbrowser/g' {} +
+          sed -i '/http/!s/Firefox/Vbrowser/g; /http/!s/Iceraven/Vbrowser/g' app/src/*/res/values*/*strings.xml
+          find android-components -type f -path '*/res/values*' -name 'strings*.xml' -exec sed -i '/http/!s/Firefox/Vbrowser/g; /http/!s/Iceraven/Vbrowser/g' {} +
 
       - name: Ikony i logo Vbrowser
         working-directory: browser
         run: |
           set -e
-          find app/src -type f -name 'ic_logo_wordmark_*' -delete
+          find app/src -type f \( -name 'ic_logo_wordmark_*' -o -name 'ic_splash_logo*' \) -delete
           RES=app/src/forkRelease/res
           for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
             cp -f ../branding/ic_launcher_${d}.png "$RES/mipmap-${d}/ic_launcher.png"
@@ -77,6 +77,9 @@ jobs:
             cp -f ../branding/ic_launcher_foreground_${d}.png "$RES/drawable-${d}/ic_launcher_foreground.png"
             cp -f ../branding/ic_launcher_foreground_${d}.png "$RES/drawable-${d}/ic_launcher_monochrome.png"
             cp -f ../branding/ic_launcher_foreground_${d}.png "$RES/drawable-${d}/ic_launcher_private_foreground.png"
+            cp -f ../branding/ic_splash_logo_${d}.png "$RES/drawable-${d}/ic_splash_logo.png"
+            mkdir -p "$RES/drawable-night-${d}"
+            cp -f ../branding/ic_splash_logo_white_${d}.png "$RES/drawable-night-${d}/ic_splash_logo.png"
           done
           for s in 108 162 216 324 432; do
             case $s in
@@ -92,6 +95,8 @@ jobs:
           cp -f ../branding/ic_logo_wordmark_private.png "$RES/drawable-nodpi/ic_logo_wordmark_private.png"
           cp -f ../branding/ic_logo_wordmark_normal.png "$RES/drawable-xxxhdpi/ic_logo_wordmark_normal.png"
           cp -f ../branding/ic_logo_wordmark_private.png "$RES/drawable-xxxhdpi/ic_logo_wordmark_private.png"
+          cp -f ../branding/ic_logo_wordmark_normal.png app/src/main/res/drawable-nodpi/ic_logo_wordmark_normal.png
+          cp -f ../branding/ic_logo_wordmark_private.png app/src/main/res/drawable-nodpi/ic_logo_wordmark_private.png
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4

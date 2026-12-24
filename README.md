@@ -6,7 +6,7 @@ Prywatna przeglądarka na Androida zbudowana na bazie **Iceraven** (fork Firefok
 
 - **Silnik Firefoksa** (GeckoView) - pełna przeglądarka, nie nakładka na WebView
 - **Blokada reklam i śledzenia**: Enhanced Tracking Protection + **uBlock Origin** i ~250 innych dodatków do zainstalowania jednym kliknięciem (Ustawienia -> Dodatki; lista pochodzi z kolekcji Iceraven, uBlock jest pierwszy na liście)
-- **Minimum śledzenia**: telemetria Glean wyłączona na stałe (nic nie jest wysyłane do Mozilli), brak raportów crash, **Nimbus (eksperymenty Mozilli) całkowicie odcięty** - zero pobierania konfiguracji eksperymentów, domyślnie wyłączone wszystkie zgody, sponsorowane sugestie i reklamowe treści Pocket wyłączone
+- **Minimum śledzenia**: telemetria Glean wyłączona na stałe (nic nie jest wysyłane do Mozilli), brak raportów crash, **Nimbus działa w trybie offline** - serwer eksperymentów Mozilli odcięty, zero pobierania konfiguracji eksperymentów, domyślnie wyłączone wszystkie zgody, sponsorowane sugestie i reklamowe treści Pocket wyłączone
 - **Styl Material 3 "expressive"**: kompletna fioletowa paleta `#7C4DFF` na całym UI (jasny + ciemny motyw, wszystkie powierzchnie, przyciski, dashboard ochrony, splash), zaokrąglenia expressive (karty 12dp, dialogi 32dp, dolne arkusze 16dp), własna ikona z gradientem w kolorach Firefoxa (pomarańcz->fiolet) i logo wordmark
 - **Naprawiony błąd upstream**: Iceraven miał uszkodzony `dimens.xml` (zabłąkany cudzysłów, który psuje kompilację) - patch naprawia go przy okazji
 - **Tweaki z Iceravena**: about:config, wyszukiwarki Startpage i Brave, strona startowa bez "Najczęściej odwiedzane", szeroka lista dodatków
